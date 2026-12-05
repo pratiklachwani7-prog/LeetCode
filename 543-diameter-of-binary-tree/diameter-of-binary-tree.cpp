@@ -14,18 +14,18 @@ public:
     int ans = 0 ;
     int height(TreeNode* root)
     {
-        if ( root == nullptr ) return 0 ; 
+        if ( root == nullptr ) return 0 ;
 
         int leftHeight = height(root->left) ;
-        int rightHeight = height(root->right) ;
+        int rightHeight = height( root->right ) ;
 
-        ans = max(leftHeight + rightHeight , ans ) ;
-        return max( leftHeight , rightHeight  ) + 1 ;
+        ans = max(ans , leftHeight + rightHeight) ;
+
+        return max(leftHeight,rightHeight) + 1 ;
     }
-
     int diameterOfBinaryTree(TreeNode* root) 
     {
-        int H = height(root) ;
+        height(root) ;
         return ans ;
     }
 };
