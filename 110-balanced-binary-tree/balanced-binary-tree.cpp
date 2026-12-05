@@ -11,23 +11,23 @@
  */
 class Solution {
 public:
-    int height( TreeNode* root )
+    int height(TreeNode* root)
     {
         if ( root == nullptr ) return 0 ;
-        return  1 + max(height(root->left) , height(root->right) ) ;
+
+        int leftTree = height(root->left) ;
+        int rightTree = height(root->right) ;
+
+        if ( abs(leftTree - rightTree) > 1 ) return -1 ;
+
+        if ( leftTree == -1 || rightTree == -1 )  return -1 ;
+
+        return max(leftTree , rightTree) + 1 ; 
     }
-    bool isBalanced(TreeNode* root) 
+    bool isBalanced(TreeNode* root)
     {
-        if ( root == nullptr ) return true ;
-        int leftH = height(root->left) ;
-        int rightH = height(root->right) ;
-
-        if ( abs(leftH - rightH) > 1 ) return false ;
-
-        bool leftCheck = isBalanced(root->left) ;
-        bool rightCheck = isBalanced(root->right) ;
-
-        if ( !leftCheck || !rightCheck ) return false ;
-        return true ;
+        int rootHeight = height(root) ;
+        if ( rootHeight == -1 ) return false ;
+        else return true ;
     }
 };
